@@ -1,0 +1,71 @@
+#editor {display:grid;grid-template-columns:clamp(228px,21vw,310px) minmax(0,1fr);height:100dvh;background:var(--base)}
+#library,#desk,#sheet,#proposal {display:flex;flex-direction:column;min-height:0;min-width:0}
+#library {background:var(--surface);border-right:1px solid var(--edge);padding:12px;gap:12px}
+#library header,.editor-tools,.meta,#details,#prompt-form {display:flex;align-items:center;gap:8px}
+#library header {min-height:46px;font-size:18px;letter-spacing:-.4px}
+#library button {min-height:40px}
+#documents {flex:1;overflow:auto;scrollbar-width:thin}
+.document {display:flex;align-items:center;border-radius:13px;margin-bottom:4px}
+.document:hover {background-color:var(--wash)}
+.document button:first-child {display:block;flex:1;text-align:left;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.document button:first-child:hover {background:none}
+.document small {display:block;font-size:12px;font-weight:400;margin-top:3px}
+.document button:last-child {padding:9px;opacity:0}
+.document:is(:hover,:focus-within,.active) button:last-child {opacity:.85}
+.document button:last-child:hover {color:var(--danger)}
+.document svg {width:16px;height:16px}
+#key-help {justify-content:start;background:var(--wash);font-size:13px}
+#key-help svg,#prompt-form>svg,.editor-tools [data-task=fix] svg {color:var(--accent)}
+.editor-tools {padding:14px 18px;gap:4px;border-bottom:1px solid var(--edge);flex-wrap:wrap}
+.editor-tools button {padding:8px 12px}
+.editor-tools select {padding:8px 4px;font-size:13px;color:var(--accent);background:var(--surface)}
+#redo-edit svg {transform:scaleX(-1)}
+#copy-edit {margin-left:auto;background:var(--wash)}
+#library-toggle {display:none}
+#sheet {width:min(100%,1010px);margin:0 auto;flex:1;padding:clamp(16px,4vh,56px) clamp(18px,5vw,72px) 18px}
+.meta {justify-content:space-between;margin-bottom:14px}
+#doc-title {border:none;padding:0;border-radius:0;background:none;font-weight:600;font-size:clamp(19px,2vw,27px);letter-spacing:-.5px;outline:none;flex:1}
+#saved {text-align:right;max-width:42%}
+#pages {display:flex;gap:18px;flex:1;min-height:0}
+#draft,#result {font:17px/1.75 'Segoe UI',sans-serif;scrollbar-width:thin;overflow:auto;overflow-wrap:anywhere}
+#draft {border:0;outline:none;background:none;resize:none;padding:0 10px 0 0;border-radius:0;flex:1;min-height:0;caret-color:var(--accent)}
+#proposal {flex:1;border:1px solid var(--edge);border-radius:18px;background:var(--surface);padding:18px}
+#proposal h3 {color:var(--accent);margin:0 0 10px}
+#proposal .actions {margin-top:10px;flex-wrap:wrap}
+#result {flex:1;white-space:pre-wrap}
+#details {justify-content:space-between;padding:12px 0;gap:14px}
+#task-state {text-align:right;color:var(--accent)}
+#prompt-form {border:1px solid var(--edge);border-radius:21px;padding:8px 9px 8px 18px;background:var(--surface);box-shadow:0 8px 28px #0001}
+#prompt-form:focus-within {border-color:var(--accent)}
+#prompt {outline:0;border:none;background:none;font-size:15px;padding-inline:4px}
+#prompt-form button {padding:10px}
+.disclosure {text-align:center;margin-top:10px;font-size:12px}
+@media (prefers-reduced-motion:no-preference) {#desk,#proposal,#library {animation:appear .2s ease-out}}
+@media (max-width:1140px) {
+  #copy-edit span {display:none}
+  .editor-tools {padding:10px;gap:1px}
+  .editor-tools button {font-size:13px;padding:8px;gap:4px}
+  #sheet {padding-inline:24px}
+}
+@media (max-width:930px) {
+  #editor {display:block}
+  #desk {height:100%}
+  #library {position:fixed;z-index:2;inset:0 auto 0 0;width:min(310px,85vw);box-shadow:8px 0 50px #0004}
+  #editor:not(.show-library) #library {display:none}
+  #library-toggle {display:inline-flex;color:var(--accent)}
+  .document button:last-child {opacity:.85}
+}
+@media (max-width:740px) {
+  #sheet {padding:15px}
+  #pages {flex-direction:column;gap:10px}
+  #proposal {padding:12px}
+  #draft,#result {font-size:16px;line-height:1.55}
+  #prompt-form {padding:5px 6px 5px 12px}
+  .editor-tools button {padding:6px}
+  #details {padding:7px 0}
+}
+@media (max-height:510px) {
+  .disclosure {display:none}
+  #sheet {padding:8px 18px}
+  #editor {min-height:420px}
+}

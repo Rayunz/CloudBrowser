@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111316">
+    <title>Библиотека · CloudBrowser</title>
+    <link rel="icon" href="icons/cloudbrowser-32.png" type="image/png">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="shared.css">
+    <script defer src="sidebar.js"></script>
+  </head>
+  <body>
+    <header class="sidebar-header">
+      <a class="brand" href="newtab.html" aria-label="CloudBrowser — новая вкладка">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Cloud<span>Browser</span></span>
+      </a>
+      <span class="header-caption">Боковая панель</span>
+    </header>
+
+    <main class="sidebar-main">
+      <section class="side-intro" aria-labelledby="panel-title">
+        <span class="section-overline">Ваше пространство</span>
+        <h1 id="panel-title">Библиотека</h1>
+        <p>Закладки и заметки — рядом, пока вы в сети.</p>
+      </section>
+
+      <div class="tabs" role="tablist" aria-label="Разделы библиотеки">
+        <button class="tab-button is-active" id="bookmarks-tab" type="button" role="tab" aria-selected="true" aria-controls="bookmarks-panel" data-tab="bookmarks">Закладки</button>
+        <button class="tab-button" id="notes-tab" type="button" role="tab" aria-selected="false" aria-controls="notes-panel" data-tab="notes">Заметки</button>
+      </div>
+
+      <section class="tab-panel" id="bookmarks-panel" role="tabpanel" aria-labelledby="bookmarks-tab">
+        <div class="list-toolbar">
+          <div class="panel-heading">
+            <div><span class="section-overline">Сохранено в браузере</span><h2>Ваши закладки</h2></div>
+            <span class="item-count" id="bookmark-count" aria-live="polite"></span>
+          </div>
+          <label class="bookmark-search" for="bookmark-filter">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.9" cy="8.9" r="5.6" stroke="currentColor" stroke-width="1.45"/><path d="m13 13 3.4 3.4" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/></svg>
+            <input id="bookmark-filter" type="search" placeholder="Найти закладку" maxlength="80" aria-label="Найти закладку">
+          </label>
+        </div>
+        <div class="bookmark-list" id="bookmark-list" aria-live="polite" aria-busy="false"></div>
+        <p class="local-note" id="bookmark-note"><span aria-hidden="true">⌁</span> Попросим доступ только к закладкам — история и вкладки не запрашиваются.</p>
+      </section>
+
+      <section class="tab-panel" id="notes-panel" role="tabpanel" aria-labelledby="notes-tab" hidden>
+        <div class="notes-toolbar">
+          <div class="panel-heading">
+            <div><span class="section-overline">Только для этого устройства</span><h2>Личные заметки</h2></div>
+            <span class="save-state" id="save-state" role="status" aria-live="polite">Сохранится автоматически</span>
+          </div>
+        </div>
+        <div class="note-editor-wrap">
+          <label class="visually-hidden" for="note-editor">Личные заметки</label>
+          <textarea id="note-editor" maxlength="12000" placeholder="Запишите мысль, короткий список или ссылку для себя…" spellcheck="true"></textarea>
+          <div class="note-footer">
+            <span>Сохраняются автоматически на этом устройстве</span>
+            <span id="note-count">0 / 12 000</span>
+          </div>
+        </div>
+        <div class="note-tip"><span class="tip-star" aria-hidden="true">✦</span><p>Небольшие заметки — без учётной записи и синхронизации с сетью.</p></div>
+      </section>
+
+      <footer class="sidebar-footer">
+        <span class="footer-mark" aria-hidden="true"></span>
+        <span>Спокойного серфинга</span>
+        <span class="footer-status" aria-label="Всё готово"><span></span> Готово</span>
+      </footer>
+    </main>
+
+    <dialog class="permission-dialog" id="bookmark-permission-dialog" aria-labelledby="permission-title">
+      <div class="permission-card">
+        <button class="permission-close" id="dismiss-permission" type="button" aria-label="Закрыть">×</button>
+        <span class="permission-icon" aria-hidden="true"><svg viewBox="0 0 22 22" fill="none"><path d="M5.5 3.5h11v15l-5.5-3.3-5.5 3.3v-15Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.5 7h5m-5 3m0 0h5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></span>
+        <span class="section-overline">Доступ по вашему решению</span>
+        <h2 id="permission-title">Показать закладки?</h2>
+        <p class="permission-copy">CloudBrowser Home прочитает только ваши закладки, чтобы показать их здесь. Доступ к вкладкам и истории не запрашивается.</p>
+        <button class="primary-button permission-primary" id="grant-bookmarks" type="button">Разрешить доступ к закладкам</button>
+        <button class="secondary-button permission-secondary" id="cancel-permission" type="button">Не сейчас</button>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

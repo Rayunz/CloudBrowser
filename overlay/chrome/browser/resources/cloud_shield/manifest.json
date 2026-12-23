@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "CloudBrowser Shield & Translate",
+  "version": "1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7iHJiPucFbzWKabE72fa+mXkB8nkjNJq0p8Y4sBuD/C1fPNGqJjfpgYLu03uC1uvIV0oELjsCI2khqpLj9kY2CHQOwY6+rOVqrqtWRzEChockTAwTPhtEWC5cjhaHGoR61rNTOr6j6vgWAH9tTKgMvi18yiAvYKZowcQ3iF2KsYh21OosU1HxhNqPUe0LkBJDgfAug5ZAEcJKLokqdWwe+kbTVX3EXiV6BnBhEVp+R58/G6qD5S5cFFzzH+evajUHQej4e1/nuunryy9iFUBtWMz1WiKVfusUm5cF8LJrv44v8BJRcRrKkMBC/duTU9LRTLEu/LkYVyYSKGfx/g4+QIDAQAB",
+  "permissions": ["declarativeNetRequest"],
+  "host_permissions": ["https://translate.googleapis.com/*"],
+  "background": {"service_worker": "translate.js"},
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "all_frames": true,
+    "match_about_blank": true,
+    "run_at": "document_start",
+    "js": ["selection.js"]
+  }]
+}

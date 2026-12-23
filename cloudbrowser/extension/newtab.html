@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111316">
+    <title>Google · CloudBrowser</title>
+    <link rel="icon" href="icons/cloudbrowser-32.png" type="image/png">
+    <link rel="stylesheet" href="newtab.css">
+    <link rel="stylesheet" href="shared.css">
+    <script defer src="newtab.js"></script>
+  </head>
+  <body>
+    <div class="page-glow page-glow--blue" aria-hidden="true"></div>
+    <div class="page-glow page-glow--lilac" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="newtab.html" aria-label="CloudBrowser — новая вкладка">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Cloud<span>Browser</span></span>
+      </a>
+
+      <div class="topbar-actions">
+        <a class="google-link" href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">Почта</a>
+        <a class="google-link" href="https://images.google.com/" target="_blank" rel="noopener noreferrer">Картинки</a>
+        <a class="google-account" href="https://accounts.google.com/" target="_blank" rel="noopener noreferrer" aria-label="Открыть аккаунт Google" title="Войти или открыть аккаунт Google"><span aria-hidden="true">G</span></a>
+        <button class="panel-button" id="open-panel" type="button" aria-label="Открыть боковую панель CloudBrowser" title="Открыть боковую панель CloudBrowser">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="3" y="3.5" width="14" height="13" rx="2.2" stroke="currentColor" stroke-width="1.35"/>
+            <path d="M11.8 4v12" stroke="currentColor" stroke-width="1.35"/>
+            <path d="M14 7.2h.8M14 10h.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <span>Библиотека</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="home">
+      <section class="welcome" aria-labelledby="welcome-heading">
+        <h1 class="google-wordmark" id="welcome-heading" aria-label="Google"><span class="google-blue">G</span><span class="google-red">o</span><span class="google-yellow">o</span><span class="google-blue">g</span><span class="google-green">l</span><span class="google-red">e</span></h1>
+        <p class="welcome-heading">Поиск начинается здесь</p>
+
+        <form class="search-box" id="search-form" role="search" autocomplete="off">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="10.8" cy="10.8" r="6.5" stroke="currentColor" stroke-width="1.7"/>
+              <path d="m15.6 15.6 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <input id="search-input" type="search" name="q" placeholder="Поиск в Google или введите адрес" aria-label="Поиск в Google или введите адрес" maxlength="2048" enterkeyhint="go" spellcheck="false">
+          <span class="search-hint" aria-hidden="true"><kbd>↵</kbd><span>Искать</span></span>
+        </form>
+        <p class="search-caption">Быстрый поиск Google · можно вводить адрес сайта</p>
+      </section>
+
+      <section class="quick-section" aria-labelledby="quick-heading">
+        <div class="section-heading">
+          <div>
+            <span class="section-overline">Ваши сайты</span>
+            <h2 id="quick-heading">Ярлыки</h2>
+          </div>
+          <button class="manage-links" id="add-link" type="button">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/></svg>
+            Добавить ярлык
+          </button>
+        </div>
+        <div class="quick-grid" id="quick-links" aria-live="polite"></div>
+      </section>
+
+      <div class="bottom-row">
+        <button class="import-link" id="open-import" type="button">
+          <span class="import-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M10 3.5v9m0 0 3.3-3.3M10 12.5 6.7 9.2M4 13.6v1.1c0 .9.7 1.6 1.6 1.6h8.8c.9 0 1.6-.7 1.6-1.6v-1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span><strong>Переходите с Chrome?</strong><small>Перенести доступные данные</small></span>
+          <svg class="import-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="build-note">Поиск Google · ваши настройки сохраняются локально</span>
+      </div>
+    </main>
+
+    <button class="customize-button" id="open-customize" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m12.9 4.1 3 3M4 16l3.3-.7L16 6.6a1.4 1.4 0 0 0-2-2l-8.7 8.7L4 16Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Настроить CloudBrowser
+    </button>
+
+    <dialog class="dialog" id="link-dialog" aria-labelledby="link-dialog-title">
+      <form id="link-form" class="dialog-content" autocomplete="off">
+        <div class="dialog-topline">
+          <span class="dialog-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M8.1 11.9a3.4 3.4 0 0 0 4.8 0l2.4-2.4a3.4 3.4 0 0 0-4.8-4.8l-1.4 1.4m2.8 2a3.4 3.4 0 0 0-4.8 0l-2.4 2.4a3.4 3.4 0 0 0 4.8 4.8l1.4-1.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></span>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть">×</button>
+        </div>
+        <span class="section-overline">Настроить главную</span>
+        <h2 id="link-dialog-title">Новая ссылка</h2>
+        <p class="dialog-description">Сохранится локально и будет всегда под рукой.</p>
+        <label class="field-label" for="link-name">Название</label>
+        <input class="text-field" id="link-name" name="title" type="text" maxlength="40" placeholder="Например, любимый сайт" required>
+        <label class="field-label" for="link-url">Адрес</label>
+        <input class="text-field" id="link-url" name="url" type="text" inputmode="url" maxlength="2048" placeholder="example.com" spellcheck="false" required>
+        <p class="form-error" id="link-error" role="alert" hidden></p>
+        <div class="dialog-actions"><button class="quiet-button" type="button" data-close-dialog>Отмена</button><button class="primary-button" type="submit">Добавить ссылку</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="dialog import-dialog" id="import-dialog" aria-labelledby="import-dialog-title">
+      <div class="dialog-content">
+        <div class="dialog-topline">
+          <span class="dialog-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M6 5.5h8M6 9h8M6 12.5h5M4.5 3.5h11v13h-11zM12 12.2l1.5 1.5 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть">×</button>
+        </div>
+        <span class="section-overline">Возможности CloudBrowser</span>
+        <h2 id="import-dialog-title">Переход из Chrome</h2>
+        <p class="dialog-description">Импорт выполняется самим браузером. CloudBrowser Home не читает пароли или историю.</p>
+        <div class="import-detail">
+          <span class="detail-number">01</span>
+          <div><strong>Закладки и история</strong><p>Мастер импорта CloudBrowser покажет, какие данные можно перенести из выбранного браузера.</p></div>
+        </div>
+        <div class="import-detail password-detail">
+          <span class="detail-number">02</span>
+          <div>
+            <strong>Пароли</strong>
+            <p>Экспортируйте их в CSV в Google Password Manager, затем выберите импорт в менеджере CloudBrowser. CSV содержит сохранённые пароли.</p>
+            <button class="password-manager-link" id="open-password-manager" type="button">Открыть менеджер паролей <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+        <p class="import-footnote">Файлы cookie и активные сеансы это расширение не переносит.</p>
+        <div class="dialog-actions import-actions">
+          <button class="quiet-button" type="button" data-close-dialog>Закрыть</button>
+          <button class="primary-button" id="start-import" type="button">Открыть мастер импорта <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="dialog customize-dialog" id="customize-dialog" aria-labelledby="customize-dialog-title">
+      <div class="customize-content">
+        <header class="customize-header">
+          <h2 id="customize-dialog-title">Настроить CloudBrowser</h2>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть">×</button>
+        </header>
+        <section class="customize-section customize-preview-section" aria-label="Предпросмотр">
+          <div class="customize-preview" aria-hidden="true">
+            <div class="preview-browser-bar"><span class="preview-dot"></span><span class="preview-tab">CloudBrowser</span></div>
+            <div class="preview-page"><span class="preview-google-word">Google</span><span class="preview-search-bar"></span><span class="preview-shortcuts"><i></i><i></i><i></i></span></div>
+          </div>
+          <p class="preview-caption" id="preview-caption">Дымчатая тема CloudBrowser</p>
+        </section>
+        <section class="customize-section" aria-labelledby="appearance-heading">
+          <span class="section-overline" id="appearance-heading">Оформление</span>
+          <div class="mode-switch" role="group" aria-label="Режим оформления">
+            <button type="button" class="mode-option" data-mode="light" aria-pressed="false"><span aria-hidden="true">☼</span> Светлая</button>
+            <button type="button" class="mode-option" data-mode="dark" aria-pressed="true"><span aria-hidden="true">☾</span> Тёмная</button>
+            <button type="button" class="mode-option" data-mode="system" aria-pressed="false"><span aria-hidden="true">✓</span> Устройство</button>
+          </div>
+        </section>
+        <section class="customize-section palette-section" aria-labelledby="palette-heading">
+          <div class="palette-heading-row"><span class="section-overline" id="palette-heading">Цвет CloudBrowser</span><span class="selected-color-label" id="selected-color-label">Графит</span></div>
+          <div class="color-palette" role="group" aria-label="Цветовая палитра">
+            <button type="button" class="color-swatch" data-color="#315da8" aria-label="Синий" aria-pressed="false" style="--swatch:#315da8"></button>
+            <button type="button" class="color-swatch" data-color="#647d9a" aria-label="Стальной" aria-pressed="false" style="--swatch:#647d9a"></button>
+            <button type="button" class="color-swatch" data-color="#34568a" aria-label="Глубокий синий" aria-pressed="false" style="--swatch:#34568a"></button>
+            <button type="button" class="color-swatch" data-color="#6f7c94" aria-label="Серо-синий" aria-pressed="false" style="--swatch:#6f7c94"></button>
+            <button type="button" class="color-swatch" data-color="#568189" aria-label="Морской" aria-pressed="false" style="--swatch:#568189"></button>
+            <button type="button" class="color-swatch" data-color="#208274" aria-label="Бирюзовый" aria-pressed="false" style="--swatch:#208274"></button>
+            <button type="button" class="color-swatch" data-color="#64895e" aria-label="Зелёный" aria-pressed="false" style="--swatch:#64895e"></button>
+            <button type="button" class="color-swatch" data-color="#74836d" aria-label="Шалфей" aria-pressed="false" style="--swatch:#74836d"></button>
+            <button type="button" class="color-swatch" data-color="#93862c" aria-label="Оливковый" aria-pressed="false" style="--swatch:#93862c"></button>
+            <button type="button" class="color-swatch" data-color="#9a5d28" aria-label="Янтарный" aria-pressed="false" style="--swatch:#9a5d28"></button>
+            <button type="button" class="color-swatch" data-color="#936754" aria-label="Какао" aria-pressed="false" style="--swatch:#936754"></button>
+            <button type="button" class="color-swatch" data-color="#923e59" aria-label="Бордовый" aria-pressed="false" style="--swatch:#923e59"></button>
+            <button type="button" class="color-swatch" data-color="#815a70" aria-label="Розово-лиловый" aria-pressed="false" style="--swatch:#815a70"></button>
+            <button type="button" class="color-swatch" data-color="#943a81" aria-label="Малиновый" aria-pressed="false" style="--swatch:#943a81"></button>
+            <button type="button" class="color-swatch" data-color="#7358a0" aria-label="Лиловый" aria-pressed="false" style="--swatch:#7358a0"></button>
+            <label class="color-swatch color-swatch--custom" id="custom-color-button" aria-label="Выбрать свой цвет"><span aria-hidden="true">✎</span><input id="custom-color-input" type="color" value="#6f7c94" aria-label="Выбрать собственный цвет"></label>
+          </div>
+        </section>
+        <label class="system-color-row" for="system-color-toggle"><span><strong>Цвета устройства</strong><small>Использовать оформление Windows</small></span><input id="system-color-toggle" type="checkbox"><span class="toggle-track" aria-hidden="true"></span></label>
+        <div class="customize-footer"><button class="quiet-button" id="reset-customize" type="button">Сбросить</button><button class="primary-button" type="button" data-close-dialog>Готово</button></div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

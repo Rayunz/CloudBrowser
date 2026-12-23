@@ -1,0 +1,12 @@
+/src/
+/updates/
+/.gclient*
+/.gcs_entries
+/.cipd/
+/_bad_scm/
+__pycache__/
+*.log
+*.zip
+*.pfx
+*.pem
+.env

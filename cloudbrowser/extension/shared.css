@@ -1,0 +1,49 @@
+.brand-mark, .footer-mark {
+  background: url("icons/cloud-white.svg") center / contain no-repeat;
+}
+
+body[data-mode="light"] .brand-mark { background-image: url("icons/cloud.svg"); }
+@media (prefers-color-scheme: light) {
+  body[data-mode="system"] .brand-mark { background-image: url("icons/cloud.svg"); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --ease: cubic-bezier(.2, 0, .4, 1); }
+
+  @keyframes reveal {
+    from { opacity: 0; translate: 0 5px; }
+  }
+
+  .welcome, .side-intro, .tab-panel:not([hidden]) {
+    animation: reveal 200ms var(--ease);
+  }
+  .quick-section, .bottom-row { animation: reveal 220ms var(--ease) 35ms backwards; }
+  .link-letter { transition: translate 160ms var(--ease); }
+  .link-target:is(:hover, :focus-visible) .link-letter { translate: 0 -2px; }
+  .mode-option, .dialog-close, .permission-close {
+    transition: color 160ms, border-color 160ms, background-color 160ms;
+  }
+
+  dialog, dialog::backdrop {
+    opacity: 0;
+    transition: opacity 160ms ease-out, translate 200ms var(--ease),
+                display 200ms allow-discrete, overlay 200ms allow-discrete;
+  }
+  dialog { --offset: 0 8px; translate: var(--offset); }
+  .customize-dialog { --offset: 22px 0; }
+  dialog[open], dialog[open]::backdrop { opacity: 1; }
+  dialog[open] { translate: none; }
+  dialog:not([open]) { pointer-events: none; }
+
+  @starting-style {
+    dialog[open], dialog[open]::backdrop { opacity: 0; }
+    dialog[open] { translate: var(--offset); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

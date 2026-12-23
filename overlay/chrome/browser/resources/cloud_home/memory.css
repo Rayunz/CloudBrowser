@@ -1,0 +1,75 @@
+#memory {width:min(700px,94vw);max-height:94dvh;overscroll-behavior:contain;scrollbar-width:thin}
+#memory[open] {display:flex;flex-direction:column}
+#memory #memory-title {flex:none;outline:none}
+#memory #memory-panel {display:flex;flex-direction:column;gap:16px;overflow:auto;scrollbar-width:thin;margin:-4px;padding:4px}
+#memory #memory-panel>* {flex:none}
+#memory :is(#memory-stats,#memory-threshold-value,#memory-count,#memory-list) {font-variant-numeric:tabular-nums}
+#memory #memory-stats {display:grid;grid-template-columns:1.9fr 1fr .95fr;align-items:center;gap:14px;padding:17px 18px;border-radius:18px;border:1px solid var(--edge);background:linear-gradient(115deg,color-mix(in srgb,var(--glow) 65%,transparent),var(--wash));font-size:13px}
+#memory #memory-stats>div+div {border-left:1px solid var(--edge);padding-left:18px}
+#memory #memory-system {display:flex;align-items:center;gap:15px}
+#memory #memory-usage {position:relative;display:grid;place-items:center;flex:none;width:80px;aspect-ratio:1;font-size:18px;font-weight:600;letter-spacing:-.5px}
+#memory #memory-usage::before {content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--accent) var(--used,0%),var(--edge) 0);mask:radial-gradient(closest-side,transparent calc(100% - 7px),black calc(100% - 6px))}
+#memory #memory-stats strong {display:block;font-size:23px;font-weight:600;letter-spacing:-.6px}
+#memory #memory-stats #memory-used {display:inline}
+#memory #memory-total {color:var(--muted);white-space:nowrap}
+#memory #memory-stats small {display:block;font-size:12px}
+#memory #memory-action {display:flex;align-items:center;gap:16px}
+#memory #memory-optimize {flex:none;padding:12px 18px}
+#memory #memory-explanation {margin:0;font-size:13px}
+#memory #memory-settings {display:grid;grid-template-columns:auto 1fr;gap:6px 24px;align-items:center;border-block:1px solid var(--edge);padding:14px 0}
+#memory #memory-settings label {margin:0}
+#memory #memory-auto {margin:0;flex:none}
+#memory #memory-settings :is(input:disabled,.check:has(:disabled)) {cursor:default;color:var(--muted)}
+#memory #memory-limit {display:flex;gap:10px;align-items:center;font-size:13px}
+#memory #memory-limit label {flex:none}
+#memory #memory-threshold {accent-color:var(--accent);height:28px;margin:0;padding:0;border:0;background:none;cursor:pointer}
+#memory #memory-threshold-value {min-width:4ch;text-align:right;color:var(--accent);font-size:14px;font-weight:600}
+#memory #memory-settings small {grid-column:1/-1;font-size:13px}
+#memory #memory-tools {display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+#memory #memory-tabs-title {margin:0}
+#memory #memory-count {margin-left:3px;color:var(--muted);font-size:14px;font-weight:400;letter-spacing:0}
+#memory #memory-heavy {font-size:13px;min-height:34px;padding:6px 11px;border:1px solid var(--edge)}
+#memory #memory-heavy[aria-pressed=true] {border-color:var(--accent)}
+#memory #memory-filter {padding:8px 12px;width:min(42%,240px);margin-left:auto;font-size:13px}
+#memory #memory-hint {flex-basis:100%;font-size:13px}
+#memory #memory-counts {flex-basis:100%;font-size:13px;font-variant-numeric:tabular-nums}
+#memory #memory-list {
+  --row-height:43px;--rows-height:calc(var(--rows) * var(--row-height) + 2px);
+  flex:0 1 auto;min-height:min(131px,var(--rows-height));height:min(var(--rows-height),clamp(168px,31dvh,336px));
+  overflow:auto;scrollbar-width:thin;border:1px solid var(--edge);border-radius:15px;margin-top:-5px;
+}
+#memory #memory-status {margin:0;padding:10px 12px;text-align:center}
+#memory #memory-status:empty {display:none}
+#memory #memory-tabs {margin:0;padding:0;list-style:none}
+#memory #memory-tabs li {display:grid;grid-template-columns:minmax(0,1fr) auto 92px;gap:2px 12px;align-items:center;min-height:var(--row-height);padding:7px 12px;content-visibility:auto}
+#memory #memory-tabs li+li {border-top:1px solid var(--edge)}
+#memory #memory-tabs li:hover {background:var(--wash)}
+#memory #memory-tabs span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#memory #memory-tabs small {font-size:12px}
+#memory #memory-tabs b {text-align:right;font-size:13px;font-weight:600;white-space:nowrap}
+#memory #memory-tabs .heavy b {color:var(--accent)}
+#memory #toast {flex:none}
+@media (max-width:680px) {
+  #memory #memory-stats {grid-template-columns:1fr 1fr;gap:12px;padding:14px}
+  #memory #memory-system {grid-column:1/-1;justify-content:center;padding-bottom:12px;border-bottom:1px solid var(--edge)}
+  #memory #memory-stats>div+div {text-align:center;padding:0}
+  #memory #memory-stats>div:nth-child(2) {border:none}
+  #memory #memory-stats strong {font-size:20px}
+  #memory #memory-usage {width:72px;font-size:16px}
+  #memory #memory-settings {grid-template-columns:1fr;gap:10px}
+  #memory #memory-action {flex-direction:column;gap:8px}
+  #memory #memory-optimize {width:100%}
+  #memory #memory-filter {width:100%;order:1}
+  #memory #memory-heavy {margin-left:auto}
+  #memory #memory-list {--row-height:56px;min-height:min(226px,var(--rows-height))}
+  #memory #memory-tabs li {grid-template-columns:minmax(0,1fr) auto}
+  #memory #memory-tabs small {grid-column:1/-1;grid-row:2}
+}
+@media (max-width:400px),(max-height:520px) {
+  #memory {padding:16px}
+  #memory #memory-title {font-size:19px;margin-bottom:12px}
+  #memory .close {right:7px;top:9px}
+  #memory #memory-panel {gap:12px}
+  #memory #memory-limit {gap:6px}
+  #memory #memory-limit label {font-size:12px}
+}
