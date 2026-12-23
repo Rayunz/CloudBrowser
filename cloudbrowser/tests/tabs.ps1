@@ -55,7 +55,9 @@ function Focus-Test {
 }
 function Send-Keys([byte[]]$keys) { Focus-Test
     [TestWindow]::Keys($keys) }
-function Tabs { $win.FindAll($desc, $tab) }
+# UI Automation can briefly return zero tabs while navigation replaces a
+# document. Preserve the empty array so Wait-For can retry instead of indexing null.
+function Tabs { ,@($win.FindAll($desc, $tab)) }
 function Wait-Home {
     Wait-For 'one Cloud Home tab' { (Tabs).Count -eq 1 -and ($win.FindAll($desc,$button) | Where-Object { $_.Current.Name -eq 'Импорт из Chrome' }) }
 }
